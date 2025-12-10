@@ -1,0 +1,91 @@
+<html>
+	<head>
+		<title> Rating App by Kamal Sir </title>
+		<style>
+			* { font-size:40px; 		text-align:center;		margin:auto;}
+			body { background-color: azure; } 
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1> Rating App </h1>
+		<br/>
+
+		<form onsubmit="show()">
+			<input type="number"	id="rating"		placeholder="Enter rating between 1 to 5 " 
+			style="width:50%;"/>
+			<br/><br/>
+			<input type="submit"	value="M1"/>
+			<input type="submit"	value="M2"/>
+			<input type="submit"	value="M3"/>
+		</form>
+			<br>
+			<h2 id="msg"></h2>
+
+		<script>
+			function show()
+			{
+				event.preventDefault();
+
+				let rating = document.getElementById("rating");
+				let msg = document.getElementById("msg");
+				let action = document.activeElement.value;
+
+				if (rating.value === "")
+				{
+					alert("Please Enter Rating");
+					msg.innerHTML = "";
+					rating.focus();
+					return;
+				}
+
+				let r = parseInt(rating.value);
+
+				if ( (r < 1) || (r > 5) )
+				{
+					alert("Rating shud be between 1 to 5 ");
+					msg.innerHTML = "";
+					rating.focus();
+					return;
+				}
+			
+				if (action === "M1")
+				{
+					if (r == 5)			
+							msg.innerHTML = "M1 --> Excellent";
+					else if (r == 4)
+							msg.innerHTML = "M1 --> Excellent";
+					else if (r == 3)
+							msg.innerHTML = "M1 --> Ok";
+					else if (r == 2)
+							msg.innerHTML = "M1 --> Ok";
+					else 
+							msg.innerHTML = "M1 --> Poor";
+
+				}		
+				else if (action === "M2")
+				{
+					if ( (r == 5) || (r == 4))			
+							msg.innerHTML = "M2 --> Excellent";
+					else if ( (r == 3) || (r == 2) )
+							msg.innerHTML = "M2 --> Ok";
+					else 
+							msg.innerHTML = "M2 --> Poor";
+
+				}
+				else if (action === "M3")
+				{
+						// u have to do this using switch statement
+				}
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
